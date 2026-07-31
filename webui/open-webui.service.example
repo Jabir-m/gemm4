@@ -1,0 +1,20 @@
+[Unit]
+Description=Open WebUI connected to Hermes
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+WorkingDirectory=/home/YOUR_LINUX_USER/open-webui
+Environment="PATH=/home/YOUR_LINUX_USER/open-webui/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="DATA_DIR=/home/YOUR_LINUX_USER/open-webui/data"
+Environment="OPENAI_API_BASE_URLS=http://127.0.0.1:8642/v1"
+Environment="OPENAI_API_KEYS=REPLACE_WITH_YOUR_PRIVATE_HERMES_API_KEY"
+Environment="OLLAMA_BASE_URL=http://127.0.0.1:11434"
+Environment="WEBUI_AUTH=True"
+Environment="WEBUI_NAME=Hermes Student Success Assistant"
+ExecStart=/home/YOUR_LINUX_USER/open-webui/venv/bin/open-webui serve --host 127.0.0.1 --port 8080
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
