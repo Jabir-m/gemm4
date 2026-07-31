@@ -1,0 +1,30 @@
+# Non-secret Hermes configuration used by the live project.
+API_SERVER_ENABLED: true
+API_SERVER_KEY: replace-with-a-long-private-key
+
+model:
+  provider: ollama-launch
+  base_url: http://127.0.0.1:11434/v1
+  default: gemma4:cloud
+
+providers:
+  ollama-launch:
+    name: Ollama
+    api: http://127.0.0.1:11434/v1
+    default_model: gemma4:cloud
+    models:
+      - gemma4:cloud
+
+agent:
+  max_turns: 150
+  reasoning_effort: medium
+
+platform_toolsets:
+  telegram:
+    - hermes-telegram
+  whatsapp:
+    - hermes-whatsapp
+
+toolsets:
+  - hermes-cli
+  - web
